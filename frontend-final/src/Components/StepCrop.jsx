@@ -6,7 +6,7 @@ export default function StepCrop({ value, onSelect }) {
 
   useEffect(() => {
     axios
-      .get("http://localhost:5678/order/crops/list")
+      .get("https://darhubbackend.onrender.com/order/crops/list")
       .then((res) => setCrops(res.data?.data || []))
       .catch((e) => console.error("CROP FETCH ERROR:", e));
   }, []);

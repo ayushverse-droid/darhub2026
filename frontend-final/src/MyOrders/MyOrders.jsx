@@ -39,7 +39,7 @@ export default function MyOrdersMobile() {
     if (filterType === "pending") payload.is_paid = false;
 
     axios
-      .post("http://localhost:5678/order/filter-orders", payload)
+      .post("https://darhubbackend.onrender.com/order/filter-orders", payload)
       .then((res) => {
         const data = res.data?.orders || [];
         setOrders(data);

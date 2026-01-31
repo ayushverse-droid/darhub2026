@@ -52,7 +52,7 @@ export default function AuthPage() {
     const fetchStates = async () => {
       try {
         const res = await axios.get(
-          "http://localhost:5678/api/locations/states"
+          "https://darhubbackend.onrender.com/api/locations/states"
         );
         setStates(res.data || []);
       } catch (err) {
@@ -120,7 +120,7 @@ export default function AuthPage() {
 
     try {
       const res = await axios.get(
-        `http://localhost:5678/api/locations/districts/${stateId}`
+        `https://darhubbackend.onrender.com/api/locations/districts/${stateId}`
       );
       setDistrictsByAddress((prev) => ({
         ...prev,
@@ -146,7 +146,7 @@ export default function AuthPage() {
 
     try {
       const res = await axios.get(
-        `http://localhost:5678/api/locations/blocks/${districtId}`
+        `https://darhubbackend.onrender.com/api/locations/blocks/${districtId}`
       );
       setBlocksByAddress((prev) => ({
         ...prev,
@@ -268,7 +268,7 @@ setLoadingSignup(true);
 
     try {
       const response = await axios.post(
-        "http://localhost:5678/api/register",
+        "https://darhubbackend.onrender.com/api/register",
         formData,
         {
           headers: {
@@ -308,7 +308,7 @@ setLoadingLogin(true);
 
     try {
       const response = await axios.post(
-        "http://localhost:5678/api/login",
+        "https://darhubbackend.onrender.com/api/login",
         {
           email: loginEmail,
           password: loginPassword,

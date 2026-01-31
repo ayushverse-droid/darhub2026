@@ -44,7 +44,7 @@ export default function OrderDashboard() {
     setLoading(true);
     try {
       const res = await axios.post(
-        "http://localhost:5678/order/filter-orders",
+        "https://darhubbackend.onrender.com/order/filter-orders",
         {
           user_id: userId,
           page: 1,

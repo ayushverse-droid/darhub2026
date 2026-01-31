@@ -67,7 +67,8 @@ export default function BookDrone() {
   /* ---------------- FETCH STATES ---------------- */
   useEffect(() => {
     axios
-      .get("http://localhost:5678/api/locations/states")
+    // https://darhubbackend.onrender.com/api/login
+      .get("https://darhubbackend.onrender.com/api/locations/states")
       .then((res) => setStates(res.data || []))
       .catch((e) => console.error("STATES FETCH ERROR:", e));
   }, []);
@@ -75,7 +76,7 @@ export default function BookDrone() {
   /* ---------------- FILTER DRONES ---------------- */
   const filterDronesByLocation = async ({ state, district, block }) => {
     const res = await axios.post(
-      "http://localhost:5678/admin/filter-drone",
+      "https://darhubbackend.onrender.com/admin/filter-drone",
       { state, district, block }
     );
     const ids = (res.data?.data || []).map((d) => d.id);
@@ -90,7 +91,7 @@ export default function BookDrone() {
       setLogsLoading(true);
 
       const res = await axios.post(
-        "http://localhost:5678/admin/spraying-daily-logs/filter",
+        "https://darhubbackend.onrender.com/admin/spraying-daily-logs/filter",
         { drone_ids: droneIds }
       );
 
@@ -121,7 +122,7 @@ export default function BookDrone() {
     setAddress((p) => ({ ...p, state: id, district: "", block: "" }));
 
     const res = await axios.get(
-      `http://localhost:5678/api/locations/districts/${id}`
+      `https://darhubbackend.onrender.com/api/locations/districts/${id}`
     );
     setDistricts(res.data || []);
   };
@@ -131,7 +132,7 @@ export default function BookDrone() {
     setAddress((p) => ({ ...p, district: id, block: "" }));
 
     const res = await axios.get(
-      `http://localhost:5678/api/locations/blocks/${id}`
+      `https://darhubbackend.onrender.com/api/locations/blocks/${id}`
     );
     setBlocks(res.data || []);
   };
@@ -203,7 +204,7 @@ export default function BookDrone() {
       console.log("✅ FINAL PAYLOAD SENT:", payload);
 
       const res = await axios.post(
-        "http://localhost:5678/order/create-order",
+        "https://darhubbackend.onrender.com/order/create-order",
         payload
       );
 
