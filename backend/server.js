@@ -13,7 +13,10 @@ const PORT = process.env.PORT || 5678;
 const HOST = "0.0.0.0";
 
 app.use(express.json());
-app.use(cors({ origin: "http://localhost:5173", credentials: true }));
+app.use(cors({   origin: [
+      "http://localhost:5173",
+      "https://darhubfrontend.onrender.com"
+    ], credentials: true }));
 
 
 app.get("/",(req,res)=>{
