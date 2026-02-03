@@ -8,7 +8,7 @@ const Navbar = ({ bgColor = "#4B5563" }) => {
   const menuItems = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
-    { name: "Booking", path: "/booking" },
+    { name: "Booking", path: "/book-drone" },
     { name: "Services", path: "/services" },
     {
       name: "Product",
@@ -128,7 +128,7 @@ const Navbar = ({ bgColor = "#4B5563" }) => {
                   </li>
                   <li>
                     <NavLink
-                      to="/my-order"
+                      to="/my-orders"
                       className="block px-4 py-2 text-gray-800 hover:bg-gray-100"
                       onClick={handleLinkClick}
                     >
@@ -158,7 +158,7 @@ const Navbar = ({ bgColor = "#4B5563" }) => {
           ) : (
             <li>
               <NavLink
-                to="/login"
+                to="/login-signup"
                 className="px-3 py-2 rounded-md text-sm font-medium text-white hover:text-gray-300"
                 onClick={handleLinkClick}
               >
@@ -244,7 +244,7 @@ const Navbar = ({ bgColor = "#4B5563" }) => {
                 </li>
                 <li>
                   <NavLink
-                    to="/my-order"
+                    to="/my-orders"
                     className="block px-3 py-2 text-white hover:text-gray-300"
                     onClick={handleLinkClick}
                   >
