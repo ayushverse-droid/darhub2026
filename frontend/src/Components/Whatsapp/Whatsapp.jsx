@@ -10,7 +10,7 @@ const WhatsAppIcon = () => {
       href={whatsappLink}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-4 left-4 bg-green-500 text-white p-3 rounded-full shadow-lg hover:bg-green-600 transition duration-300 ease-in-out"
+      className="z-50 fixed bottom-20 left-4 bg-green-500 text-white p-3 rounded-full shadow-lg hover:bg-green-600 transition duration-300 ease-in-out"
     >
       <FaWhatsapp className="text-3xl" />
     </a>
