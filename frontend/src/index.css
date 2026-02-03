@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom calendar styles */
+.custom-calendar .react-datepicker__triangle {
+  display: none;
+}
+
+.custom-calendar .react-datepicker__month {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+.custom-calendar .react-datepicker__header {
+  background-color: #4CAF50;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  padding: 10px 0;
+  border-radius: 5px;
+}
+
+.custom-calendar .react-datepicker__day {
+  font-size: 18px;
+  width: 39px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.custom-calendar .react-datepicker__day--selected {
+  background-color: #4CAF50;
+  color: white;
+  font-weight: bold;
+}
+
+.custom-calendar .react-datepicker__day--disabled {
+  background-color: #e0e0e0;
+  color: #888;
+}
+
+.custom-calendar .react-datepicker__week {
+  display: flex;
+  justify-content: space-between;
+}
+
+.custom-calendar .react-datepicker__day-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  width: 40px;
+  padding: 5px;
+}
+
+
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-step-in {
+  animation: stepIn 0.25s ease-out;
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 1.6s linear infinite;
+}
