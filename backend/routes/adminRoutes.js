@@ -16,7 +16,8 @@ import { createComment, deleteComment, filterComments, getAllComments, getCommen
 import { auditLogger } from '../middleware/AuditLogger.js';
 
 
-router.post('/drones',authenticate,createDrone);
+router.post('/drones',createDrone);
+//authenticate
 router.get('/get-drones',authenticate, getDrones);
 router.get('/get-drone/:id', getDroneByIds);
 router.put('/update-drone/:id',authenticate, updateDrone);
