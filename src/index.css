@@ -1,0 +1,897 @@
+@import "tailwindcss";
+
+/* Global base overrides */
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f7fa;
+  }
+}
+/* ================= GLOBAL ================= */
+/* * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+  transition: all 0.25s ease;
+} */
+
+/* body {
+  background: #f5f7fa;
+} */
+
+/* ================= LAYOUT ================= */
+
+/* .layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.content {
+  flex: 1;
+  padding: 25px;
+  min-width: 0; 
+} */
+
+/* ================= SIDEBAR ================= */
+/* 
+.sidebar {
+  width: 230px;
+  background: #143d65;
+  color: white;
+  padding: 20px;
+  flex-shrink: 0;
+}
+
+.side-logo img {
+  height: 38px;
+  margin-bottom: 25px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  padding: 12px 0;
+  cursor: pointer;
+  border-radius: 8px;
+  padding-left: 12px;
+} */
+/* ================= NAVBAR ================= */
+/* 
+.navbar {
+  background: white;
+  padding: 14px 22px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center; 
+  margin-bottom: 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.navbar-logo img {
+  height: 42px;
+} */
+/* Navbar Right Buttons */
+
+/* .nav-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}  */
+/* ================= BUTTONS ================= */
+/* 
+.btn-outline {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #2563eb;
+  background: white;
+  color: #2563eb;
+
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: #2563eb;
+  color: white;
+  border: none;
+}
+.btn-primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+} */
+/* ================= BUTTON PREMIUM EFFECT ================= */
+
+/* .btn-outline:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+} */
+
+/* Ripple Click Effect */
+/* 
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: 0.4s;
+}
+
+.btn-primary:active::after {
+  width: 200px;
+  height: 200px;
+} */
+/* ================= PAGE CONTAINER ================= */
+
+/* .page-container {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 18px rgba(0,0,0,0.04);
+} */
+
+/* .page-container h2 {
+  margin-bottom: 28px; 
+} */
+/* ================= PAGE CONTAINER FLOAT EFFECT ================= */
+
+/* .page-container:hover {
+  box-shadow: 0 8px 28px rgba(0,0,0,0.07);
+} */
+/* ================= TABLE ================= */
+
+.drone-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.drone-table th,
+.drone-table td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+/* Table Actions */
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.icon {
+  cursor: pointer;
+}
+
+.edit { color: #2563eb; }
+.delete { color: #dc2626; } 
+/* ================= TABLE MODERN HOVER ================= */
+
+.drone-table tbody tr {
+  transition: 0.2s;
+}
+
+.drone-table tbody tr:hover {
+  background: #f1f5f9;
+  transform: scale(1.01);
+}
+
+/* ================= MODAL ================= */
+
+/* .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+} */
+
+/* .modal {
+  background: white;
+  padding: 20px;
+  width: 420px;
+  border-radius: 10px;
+  animation: modalFade 0.3s ease;
+} */
+
+/* Modal Grid */
+
+/* .modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 15px 0;
+} */
+
+/* .modal input {
+  width: 100%;
+  padding: 9px;
+  border-radius: 7px;
+  border: 1px solid #d1d5db;
+  font-size: 13px;
+  background: #ffffff;
+} */
+
+.modal input[type="file"] {
+  grid-column: span 2;
+}
+
+/* Preview Image */
+
+.preview-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* Modal Actions */
+
+/* .modal-actions {
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+} */
+
+/* .modal-actions button {
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.modal-actions button:first-child {
+  background: #e5e7eb;
+} */
+/* Preview Image */
+
+.preview-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* ================= ADD DRONE TABS ================= */
+
+/* .tabs-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  flex: 1;
+  padding-bottom: 4px;
+} */
+
+/* .tabs::-webkit-scrollbar {
+  height: 4px;
+}
+
+.tabs::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 6px;
+} */
+
+/* Scroll Buttons */
+/* 
+.scroll-btn {
+  background: #2563eb;
+  border: none;
+  color: white;
+  padding: 7px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+} */
+
+.scroll-btn:hover {
+  background: #1d4ed8;
+}
+
+/* Tabs Buttons */
+
+/* .tabs button {
+  flex: 0 0 auto;
+  padding: 9px 18px;
+  border: none;
+  background: #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+  transition: 0.25s;
+  position: relative;
+  overflow: hidden;
+} */
+
+/* .tabs button:hover {
+  background: #cbd5e1;
+} */
+
+/* .active-tab {
+  background: #2563eb !important;
+  color: white;
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
+} */
+/* ================= FORM GRID ================= */
+
+/* .form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 18px;
+  
+} */
+
+/* .form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+} */
+
+/* .form-row:hover {
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+} */
+
+/* Inputs */
+
+/* .form-grid input,
+.form-row input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 13px;
+  transition: 0.2s;
+  background: white;
+} */
+
+/* .form-grid input:focus,
+.form-row input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+} */
+
+
+/* ================= TABLE MODERN HOVER ================= */
+
+.drone-table tbody tr {
+  transition: 0.2s;
+}
+
+.drone-table tbody tr:hover {
+  background: #f1f5f9;
+  transform: scale(1.01);
+}
+
+/* ================= FORM CARD PREMIUM ================= */
+
+/* .form-row {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+} */
+
+.form-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  opacity: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(37,99,235,0.08),
+    transparent
+  );
+  transition: 0.3s;
+  pointer-events: none;
+}
+
+.form-row:hover::before {
+  opacity: 1;
+}
+
+.form-row:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+}
+/* ================= INPUT PREMIUM FOCUS ================= */
+
+.form-grid input,
+.form-row input,
+.form-grid input:hover,
+.form-row input:hover,
+.modal input:hover {
+  border-color: #94a3b8;
+}
+
+.form-grid input:focus,
+.form-row input:focus,
+.modal input:focus {
+  transform: scale(1.02);
+}
+
+/* ================= TAB PREMIUM EFFECT ================= */
+.tabs button::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  width: 0%;
+  left: 50%;
+  bottom: 0;
+  background: #2563eb;
+  transition: 0.3s;
+}
+
+.tabs button:hover::after {
+  width: 70%;
+  left: 15%;
+}
+
+.active-tab::after {
+  width: 80% !important;
+  left: 10% !important;
+}
+/* ================= MODAL ANIMATION ================= */
+
+.modal {
+  animation: modalFade 0.3s ease;
+}
+
+@keyframes modalFade {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ================= SIDEBAR MENU HOVER ================= */
+
+/* .sidebar li:hover {
+  background: rgba(255,255,255,0.15);
+  padding-left: 18px;
+} */
+
+/* ================= SCROLLBAR PREMIUM ================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+
+body {
+  background: #f5f7fa;
+}
+
+
+
+/* Inputs */
+
+.form-grid input,
+.form-row input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 13px;
+  transition: 0.2s;
+  background: white;
+}
+
+.form-grid input:focus,
+.form-row input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+/* ================= SIDEBAR MENU HOVER ================= */
+
+/* .sidebar li:hover {
+  background: rgba(255,255,255,0.15);
+  padding-left: 18px;
+} */
+/* ================= PREMIUM DROPDOWN ================= */
+
+.form-grid select,
+.form-row select {
+
+  width: 100%;
+  padding: 10px 40px 10px 14px;
+
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+
+  background: linear-gradient(180deg, #ffffff, #f8fafc);
+
+  cursor: pointer;
+
+  appearance: none;
+
+  transition: all 0.25s ease;
+
+  /* Custom Arrow */
+  background-image: url("data:image/svg+xml,%3Csvg fill='%2364748b' height='20' viewBox='0 0 24 24' width='20'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+
+/* Hover */
+
+.form-grid select:hover,
+.form-row select:hover {
+
+  border-color: #94a3b8;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transform: translateY(-1px);
+
+}
+
+
+/* Focus */
+
+.form-grid select:focus,
+.form-row select:focus {
+
+  outline: none;
+  border-color: #2563eb;
+
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  transform: translateY(-1px);
+
+}
+
+
+/* Click animation */
+
+.form-row select:active {
+  transform: scale(0.98);
+}
+
+
+/* Dropdown options */
+
+select option {
+  padding: 10px;
+  font-size: 13px;
+}
+
+
+/* Placeholder color */
+
+select option[value=""] {
+  color: #94a3b8;
+}
+
+/* ===== DASHBOARD ===== */
+
+/* .dashboard {
+  padding: 30px;
+}
+
+.dashboard-header h2 {
+  margin: 0;
+}
+
+.dashboard-header p {
+  color: gray;
+  margin-bottom: 25px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+} */
+
+/* .card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h4 {
+  margin: 0;
+  color: gray;
+  font-weight: 500;
+}
+
+.card h2 {
+  margin: 10px 0;
+}
+
+.card.large {
+  grid-column: span 2;
+}
+
+.bottom-grid {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.section-box {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  min-height: 200px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+} */
+
+/* Sidebar Active */
+/* .sidebar ul li {
+  cursor: pointer;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  transition: 0.3s;
+} */
+
+/* .sidebar ul li:hover {
+  background: #f0f4ff;
+}
+
+.sidebar ul li.active {
+  background: #2563eb;
+  color: white;
+} */
+
+/* ===== PROFILE NAVBAR ===== */
+
+.profile-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+.profile-box:hover {
+  background: #f3f6ff;
+}
+
+.profile-img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #2563eb;
+}
+
+.profile-box span {
+  font-weight: 500;
+}
+/* ================= RESPONSIVE DESIGN (CLEANED) ================= */
+
+/* Large Laptop */
+@media (max-width: 1200px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Medium Laptop */
+@media (max-width: 1024px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Small Tablet */
+@media (max-width: 768px) {
+
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .form-grid,
+  .form-row,
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal {
+    width: 95%;
+  }
+
+  .card.large {
+    grid-column: span 1;
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Table → Card Layout */
+  .drone-table,
+  .drone-table thead,
+  .drone-table tbody,
+  .drone-table th,
+  .drone-table td,
+  .drone-table tr {
+    display: block;
+  }
+
+  .drone-table thead {
+    display: none;
+  }
+
+  .drone-table tr {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+  }
+
+  .drone-table td {
+    border: none;
+    padding: 8px 0;
+  }
+
+  .drone-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    display: block;
+    color: gray;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+  .form-grid,
+  .form-row,
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal {
+    width: 95%;
+  }
+/* 
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  } */
+
+  /* .nav-actions {
+    width: 100%;
+    justify-content: center;
+  } */
+
+  /* .btn-primary,
+  .btn-outline {
+    width: 100%;
+  } */
+
+  .tabs button {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+
+  .tabs button {
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+
+  .scroll-btn {
+    padding: 6px 10px;
+  }
+}
+
+/* Extra Small */
+@media (max-width: 400px) {
+
+  .content {
+    padding: 12px;
+  }
+
+  /* .page-container {
+    padding: 16px;
+  } */
+}
