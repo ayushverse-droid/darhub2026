@@ -1,5 +1,6 @@
-
+import { useState } from "react";
 import LocationCard from "../components/LocationCard";
+import AddLocationModal from "../components/AddLocationModal";
 
 const locations = [
   {
@@ -35,6 +36,8 @@ const locations = [
 ];
 
 const Locations = () => {
+  const [openModal, setOpenModal] = useState(false);
+
   return (
     <div className="w-full">
 
@@ -53,29 +56,31 @@ const Locations = () => {
             className="border rounded-lg px-3 py-2 text-sm w-full sm:w-[200px]"
           />
 
-          <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+          <button
+            onClick={() => setOpenModal(true)}
+            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
+          >
             + Add New
           </button>
 
         </div>
       </div>
 
-      {/* Responsive Grid */}
-      <div className="
-        grid 
-        grid-cols-1
-        sm:grid-cols-2
-        lg:grid-cols-3
-        gap-6
-      ">
+      {/* Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {locations.map((loc) => (
           <LocationCard key={loc.id} location={loc} />
         ))}
       </div>
+
+      {/* Modal */}
+      <AddLocationModal
+        isOpen={openModal}
+        onClose={() => setOpenModal(false)}
+      />
 
     </div>
   );
 };
 
 export default Locations;
-

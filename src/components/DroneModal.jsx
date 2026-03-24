@@ -1,50 +1,113 @@
 import { useState, useEffect } from "react";
 
 const DroneModal = ({ drone, onClose, onSave }) => {
-  const [form, setForm] = useState({
+
+  const emptyForm = {
+    id: null,
     type: "",
+    location: "",
     manufacturer: "",
+    uin: "",
     model: "",
+    service: "",
     battery: "",
     endurance: "",
     tank: "",
-    certified: "Yes",
-    location: "",
-    uin: "",
-    service: ""
-  });
+    certified: "",
+    image: ""
+  };
 
+  const [formData, setFormData] = useState(emptyForm);
+
+  // ✅ EDIT / ADD RESET
   useEffect(() => {
-    if (drone) setForm(drone);
+    if (drone) {
+      setFormData(drone);
+    } else {
+      setFormData(emptyForm);
+    }
   }, [drone]);
 
+  // INPUT CHANGE
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  // IMAGE UPLOAD
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+
+    if (file) {
+      const imageUrl = URL.createObjectURL(file);
+      setFormData({ ...formData, image: imageUrl });
+    }
+  };
+
+  // SAVE
+  const handleSubmit = () => {
+    onSave(formData);
   };
 
   return (
     <div className="modal-overlay">
       <div className="modal">
-        <h3>{drone ? "Edit Model" : "Add Drone"}</h3>
+
+        <h3>{drone ? "Update Drone" : "Add Drone"}</h3>
 
         <div className="modal-grid">
-          <input name="model" placeholder="Model Name" value={form.model} onChange={handleChange} />
-          <input name="manufacturer" placeholder="Manufacturer" value={form.manufacturer} onChange={handleChange} />
-          <input name="type" placeholder="Type" value={form.type} onChange={handleChange} />
-          <input name="battery" placeholder="Battery (mAh)" value={form.battery} onChange={handleChange} />
-          <input name="endurance" placeholder="Endurance (min)" value={form.endurance} onChange={handleChange} />
-          <input name="tank" placeholder="Tank Capacity" value={form.tank} onChange={handleChange} />
-          <input name="uin" placeholder="UIN" value={form.uin} onChange={handleChange} />
-          <input name="location" placeholder="Location" value={form.location} onChange={handleChange} />
-          <input name="service" placeholder="Service" value={form.service} onChange={handleChange} />
+
+          <input name="type" placeholder="Type"
+            value={formData.type} onChange={handleChange} />
+
+          <input name="location" placeholder="Location"
+            value={formData.location} onChange={handleChange} />
+
+          <input name="manufacturer" placeholder="Manufacturer"
+            value={formData.manufacturer} onChange={handleChange} />
+
+          <input name="uin" placeholder="UIN"
+            value={formData.uin} onChange={handleChange} />
+
+          <input name="model" placeholder="Model"
+            value={formData.model} onChange={handleChange} />
+
+          <input name="service" placeholder="Service"
+            value={formData.service} onChange={handleChange} />
+
+          <input name="battery" placeholder="Battery"
+            value={formData.battery} onChange={handleChange} />
+
+          <input name="endurance" placeholder="Endurance"
+            value={formData.endurance} onChange={handleChange} />
+
+          <input name="tank" placeholder="Tank"
+            value={formData.tank} onChange={handleChange} />
+
+          <input name="certified" placeholder="Certified"
+            value={formData.certified} onChange={handleChange} />
+
+          <input type="file" accept="image/*" onChange={handleImageUpload} />
+
         </div>
+
+        {formData.image && (
+          <img
+            src={formData.image}
+            alt="preview"
+            className="preview-image"
+          />
+        )}
 
         <div className="modal-actions">
           <button onClick={onClose}>Cancel</button>
-          <button className="btn-primary" onClick={() => onSave(form)}>
-            {drone ? "Update" : "Add"}
+          <button className="btn-primary" onClick={handleSubmit}>
+            Save
           </button>
         </div>
+
       </div>
     </div>
   );

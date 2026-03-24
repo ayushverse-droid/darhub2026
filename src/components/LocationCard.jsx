@@ -1,4 +1,3 @@
-
 const LocationCard = ({ location }) => {
   return (
     <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
@@ -73,4 +72,3 @@ const LocationCard = ({ location }) => {
 };
 
 export default LocationCard;
-
